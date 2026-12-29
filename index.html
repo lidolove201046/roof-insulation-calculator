@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة كميات وتكلفة عزل الأسطح | أداة مجانية</title>
+<meta name="description" content="حاسبة مجانية تقدّر مساحة العزل المطلوبة لسطح منزلك مع الوزرات ونسبة الهالك، وتحسب التكلفة التقديرية حسب سعر المتر اللي تدخله.">
+<link rel="canonical" href="https://roof-insulation-calculator.onrender.com/">
+<style>
+body{font-family:Tahoma,Arial,sans-serif;max-width:760px;margin:0 auto;padding:16px;line-height:1.8;color:#1d2b36;background:#f6f8fa}
+h1{font-size:1.6rem;color:#0b4f6c}h2{font-size:1.2rem;color:#0b4f6c;margin-top:28px}
+.card{background:#fff;border:1px solid #d8e1e8;border-radius:10px;padding:16px;margin:14px 0}
+label{display:block;margin-top:10px;font-weight:bold}input,select{width:100%;padding:8px;font-size:1rem;box-sizing:border-box;border:1px solid #b9c6d0;border-radius:6px}
+button{margin-top:14px;background:#0b4f6c;color:#fff;border:0;padding:10px 18px;border-radius:6px;font-size:1rem;cursor:pointer}
+table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #e5ebf0}td:last-child{text-align:left;font-weight:bold}
+.note{font-size:.9rem;color:#5a6b78}a{color:#0b6fa4}
+</style>
+</head>
+<body>
+<h1>حاسبة كميات وتكلفة عزل الأسطح</h1>
+<p>أداة بسيطة تساعدك تعرف كام متر مربع محتاج تعزله فعلًا في السطح، بعد إضافة الوزرات (الجزء المرفوع على الجدران) ونسبة الهالك، وبعدها تحسب التكلفة التقديرية حسب سعر المتر اللي إنت بتدخله من عرض السعر.</p>
+
+<div class="card">
+<label for="len">طول السطح (متر)</label><input id="len" type="number" min="0" step="0.1" value="12">
+<label for="wid">عرض السطح (متر)</label><input id="wid" type="number" min="0" step="0.1" value="10">
+<label for="up">ارتفاع الوزرة على الجدران (سم)</label><input id="up" type="number" min="0" step="5" value="30">
+<label for="type">نوع العزل</label>
+<select id="type">
+<option value="10">رولات بيتومين (ممبرين) — هالك 10%</option>
+<option value="5">رش فوم بولي يوريثان — هالك 5%</option>
+<option value="8">عزل أسمنتي/سائل بالفرشاة — هالك 8%</option>
+<option value="12">ألواح عزل حراري (بوليسترين) — هالك 12%</option>
+</select>
+<label for="price">سعر المتر المربع من عرض السعر (ريال)</label><input id="price" type="number" min="0" step="1" value="0">
+<p class="note">اكتب السعر اللي وصلك من المقاول. الأداة ما بتفترضش أسعار ثابتة لأنها بتختلف حسب الخامة والسماكة والمدينة.</p>
+<button id="go">احسب</button>
+</div>
+
+<div class="card" id="out" hidden>
+<table>
+<tr><td>مساحة السطح الصافية</td><td id="o1"></td></tr>
+<tr><td>مساحة الوزرات</td><td id="o2"></td></tr>
+<tr><td>نسبة الهالك</td><td id="o3"></td></tr>
+<tr><td>إجمالي المساحة المطلوبة</td><td id="o4"></td></tr>
+<tr><td>التكلفة التقديرية</td><td id="o5"></td></tr>
+</table>
+</div>
+
+<h2>إزاي الحاسبة بتشتغل؟</h2>
+<p>المساحة الصافية = الطول × العرض. الوزرة = المحيط × ارتفاع الوزرة، لأن العزل لازم يطلع على الجدران عشان المياه ما تدخلش من الزوايا. بعدها بنضيف نسبة هالك حسب نوع الخامة: الرولات بيضيع منها جزء في التراكب بين الطبقات، والرش هالكه أقل.</p>
+
+<h2>نصائح قبل ما تعزل</h2>
+<ul>
+<li>نضّف السطح كويس وعالج الشروخ قبل أي طبقة عزل.</li>
+<li>اعمل اختبار غمر بالمياه بعد العزل المائي لمدة 48 ساعة على الأقل.</li>
+<li>في المدن الحارة، العزل الحراري فوق العزل المائي بيفرق في استهلاك التكييف. اقرأ أكثر عن <a href="https://methaly-union.com/عزل-الأسطح-من-الحرارة/">عزل الأسطح من الحرارة</a>.</li>
+<li>قارن أكتر من عرض سعر، وراجع دليل <a href="https://methaly-union.com/سعر-عزل-الأسطح/">سعر عزل الأسطح</a> عشان تفهم إيه اللي بيأثر على السعر.</li>
+</ul>
+
+<h2>مصادر مفيدة</h2>
+<p>الأداة دي مفتوحة المصدر ومن إعداد <a href="https://methaly-union.com/">Methaly Union Home Services - دليل خدمات المنزل في جدة</a>. لو في جدة ومحتاج تنفيذ، شوف صفحة <a href="https://methaly-union.com/شركة-عزل-أسطح-وخزانات-بجدة/">عزل أسطح وخزانات بجدة</a>.</p>
+
+<script>
+const $=id=>document.getElementById(id);const f=n=>n.toLocaleString('ar-SA',{maximumFractionDigits:1});
+$('go').onclick=()=>{const L=+$('len').value,W=+$('wid').value,U=+$('up').value/100,w=+$('type').value,P=+$('price').value;
+const net=L*W,up=2*(L+W)*U,tot=(net+up)*(1+w/100);
+$('o1').textContent=f(net)+' م²';$('o2').textContent=f(up)+' م²';$('o3').textContent=w+'%';$('o4').textContent=f(tot)+' م²';
+$('o5').textContent=P>0?f(tot*P)+' ريال':'اكتب سعر المتر عشان تظهر التكلفة';$('out').hidden=false;};
+</script>
+</body>
+</html>
